@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<head>
+    <meta charset="UTF-8">
+    <title>文件上传/下载</title>
+</head>
+<body>
+
+<form action="/user/import" method="post" enctype="multipart/form-data">
+
+    上传文件：<input type="file" name="file"/><br/>
+
+    <input type="submit"/>
+
+</form>
+
+<div>
+    <a href="/user/export">测试导出</a>
+</div>
+
+<div>
+
+
+    <!-- 方法1: 简单导出 -->
+    <button onclick="exportUsers()" class="btn-export">
+        导出用户数据
+        <span id="loading1" class="loading">导出中...</span>
+    </button>
+</div>
+<!--<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>-->
+
+<script>
+    // 简单导出所有用户
+    function exportUsers() {
+        const loading = document.getElementById('loading1');
+        loading.style.display = 'inline';
+        // 直接访问导出接口
+        window.location.href = '/user/export';
+
+        // 由于是直接下载，无法准确知道下载完成，设置延时隐藏loading
+        setTimeout(() => {
+            loading.style.display = 'none';
+        }, 3000);
+    }
+        </script>
+</body>
+</html>

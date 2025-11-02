@@ -1,0 +1,43 @@
+# 端口号
+server:
+  port: 80
+
+# 日志格式
+logging:
+  pattern:
+    console: '%d{HH:mm:ss.SSS} %clr(%-5level) ---  [%-15thread] %cyan(%-50logger{50}):%msg%n'
+
+spring:
+  # Thymeleaf 配置
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false  # 开发时关闭缓存，生产环境改为 true
+    check-template: true
+    check-template-location: true
+  application:
+    name: excel #服务名
+  # 数据源
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql:///excel?serverTimezone=UTC
+    username: root
+    password: 123456
+
+
+# 配置Mybatis-plus
+mybatis-plus:
+  global-config:
+    db-config:
+      # 表名前缀
+#      table-prefix: u_
+      # 主键生成策略为自增
+      id-type: auto
+  configuration:
+    # 关闭列名自动驼峰命名映射规则
+    map-underscore-to-camel-case: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 开启sql日志
+
+
